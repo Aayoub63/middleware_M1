@@ -1,0 +1,216 @@
+{
+    "schemes": [
+        "http"
+    ],
+    "swagger": "2.0",
+    "info": {
+        "description": "API REST pour gérer les agendas (CRUD complet)",
+        "title": "API Config - Agendas",
+        "contact": {
+            "name": "Justine Bachelard.",
+            "email": "justine.bachelard@ext.uca.fr"
+        },
+        "version": "1.0.0"
+    },
+    "basePath": "/",
+    "paths": {
+        "/agendas": {
+            "get": {
+                "description": "Get agendas.",
+                "tags": [
+                    "agendas"
+                ],
+                "summary": "Get agendas.",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/models.Agenda"
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Something went wrong"
+                    }
+                }
+            },
+            "post": {
+                "description": "Post agendas.",
+                "tags": [
+                    "agendas"
+                ],
+                "summary": "Post agendas.",
+                "parameters": [
+                    {
+                        "description": "Agenda info",
+                        "name": "agenda",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/models.Agenda"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "schema": {
+                            "$ref": "#/definitions/models.Agenda"
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid input"
+                    },
+                    "500": {
+                        "description": "Something went wrong"
+                    }
+                }
+            }
+        },
+        "/agendas/ucaid/{uca_id}": {
+            "get": {
+                "description": "Get agenda by UCA ID.",
+                "tags": [
+                    "agendas"
+                ],
+                "summary": "Get agenda by UCA ID.",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "UCA ID",
+                        "name": "uca_id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/models.Agenda"
+                        }
+                    },
+                    "422": {
+                        "description": "Cannot parse id"
+                    },
+                    "500": {
+                        "description": "Something went wrong"
+                    }
+                }
+            }
+        },
+        "/agendas/{id}": {
+            "get": {
+                "description": "Get an agenda by id.",
+                "tags": [
+                    "agendas"
+                ],
+                "summary": "Get an agenda by id.",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Agenda ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/models.Agenda"
+                        }
+                    },
+                    "422": {
+                        "description": "Cannot parse id"
+                    },
+                    "500": {
+                        "description": "Something went wrong"
+                    }
+                }
+            },
+            "put": {
+                "description": "Put agenda.",
+                "tags": [
+                    "agendas"
+                ],
+                "summary": "Put agenda.",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Agenda ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/models.Agenda"
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid input"
+                    },
+                    "500": {
+                        "description": "Something went wrong"
+                    }
+                }
+            },
+            "delete": {
+                "description": "Delete agenda.",
+                "tags": [
+                    "agendas"
+                ],
+                "summary": "Delete agenda.",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Agenda ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "404": {
+                        "description": "Agenda not found"
+                    },
+                    "500": {
+                        "description": "Something went wrong"
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "models.Agenda": {
+            "type": "object",
+            "properties": {
+                "enabled": {
+                    "type": "boolean"
+                },
+                "group": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "uca_id": {
+                    "type": "string"
+                }
+            }
+        }
+    }
+}

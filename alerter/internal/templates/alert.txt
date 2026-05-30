@@ -1,0 +1,26 @@
+---
+subject: EDU Middleware - Événement modifié
+---
+Bonjour,
+
+L'événement {{ .EventName }} a été modifié.
+
+{{ if eq .ModificationType "NEW" }}
+Un nouveau cours a été ajouté à votre emploi du temps.
+{{ else if eq .ModificationType "LOCATION_CHANGED" }}
+La salle a été modifiée : {{ .OldValue }} → {{ .NewValue }}
+{{ else if eq .ModificationType "TIME_CHANGED" }}
+L'horaire a été modifié : {{ .OldValue }} → {{ .NewValue }}
+{{ else if eq .ModificationType "TITLE_CHANGED" }}
+Le titre a été modifié : {{ .OldValue }} → {{ .NewValue }}
+{{ end }}
+
+Détails :
+- Salle : {{ .Location }}
+- Début : {{ .StartTime }}
+- Fin : {{ .EndTime }}
+
+Cordialement,
+EDU Middleware
+
+

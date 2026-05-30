@@ -1,0 +1,142 @@
+basePath: /
+definitions:
+  models.Agenda:
+    properties:
+      enabled:
+        type: boolean
+      group:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+      uca_id:
+        type: string
+    type: object
+info:
+  contact:
+    email: justine.bachelard@ext.uca.fr
+    name: Justine Bachelard.
+  description: API REST pour gérer les agendas (CRUD complet)
+  title: API Config - Agendas
+  version: 1.0.0
+paths:
+  /agendas:
+    get:
+      description: Get agendas.
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.Agenda'
+            type: array
+        "500":
+          description: Something went wrong
+      summary: Get agendas.
+      tags:
+      - agendas
+    post:
+      description: Post agendas.
+      parameters:
+      - description: Agenda info
+        in: body
+        name: agenda
+        required: true
+        schema:
+          $ref: '#/definitions/models.Agenda'
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.Agenda'
+        "400":
+          description: Invalid input
+        "500":
+          description: Something went wrong
+      summary: Post agendas.
+      tags:
+      - agendas
+  /agendas/{id}:
+    delete:
+      description: Delete agenda.
+      parameters:
+      - description: Agenda ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+        "404":
+          description: Agenda not found
+        "500":
+          description: Something went wrong
+      summary: Delete agenda.
+      tags:
+      - agendas
+    get:
+      description: Get an agenda by id.
+      parameters:
+      - description: Agenda ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Agenda'
+        "422":
+          description: Cannot parse id
+        "500":
+          description: Something went wrong
+      summary: Get an agenda by id.
+      tags:
+      - agendas
+    put:
+      description: Put agenda.
+      parameters:
+      - description: Agenda ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Agenda'
+        "400":
+          description: Invalid input
+        "500":
+          description: Something went wrong
+      summary: Put agenda.
+      tags:
+      - agendas
+  /agendas/ucaid/{uca_id}:
+    get:
+      description: Get agenda by UCA ID.
+      parameters:
+      - description: UCA ID
+        in: path
+        name: uca_id
+        required: true
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Agenda'
+        "422":
+          description: Cannot parse id
+        "500":
+          description: Something went wrong
+      summary: Get agenda by UCA ID.
+      tags:
+      - agendas
+schemes:
+- http
+swagger: "2.0"

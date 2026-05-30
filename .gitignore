@@ -1,0 +1,57 @@
+# Fichiers compilés
+main
+middleware_collections
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Bases de données
+*.db
+*.sqlite
+*.sqlite3
+**/events.db
+**/alerts.db
+**/users.db
+**/config.db
+**/timetable.db
+
+# Fichiers de test
+test_*.go
+test_*.sh
+
+# Archives
+*.tar.gz
+*.zip
+
+# Configuration de développement
+nats.conf
+
+# Documentation de développement (garder seulement README.md principal)
+RESULTATS_TESTS.md
+CONFIGURATION.md
+
+# Dossier de développement
+developpement/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Go
+*.sum
+
+# Logs
+logs/
+*.log
+
+# Variables d'environnement
+.env

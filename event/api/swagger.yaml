@@ -1,0 +1,93 @@
+basePath: /
+definitions:
+  models.Event:
+    properties:
+      agenda_id:
+        type: string
+      description:
+        type: string
+      end_time:
+        type: string
+      id:
+        type: string
+      last_updated:
+        type: string
+      location:
+        type: string
+      start_time:
+        type: string
+      title:
+        type: string
+      uid:
+        type: string
+    type: object
+info:
+  contact:
+    email: justine.bachelard@ext.uca.fr
+    name: Justine Bachelard.
+  description: API REST pour récupérer les événements (emplois du temps)
+  title: API Timetable - Events
+  version: 1.0.0
+paths:
+  /events:
+    get:
+      description: Get all events.
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.Event'
+            type: array
+        "500":
+          description: Something went wrong
+      summary: Get all events.
+      tags:
+      - events
+  /events/{id}:
+    get:
+      description: Get an event by ID.
+      parameters:
+      - description: Event ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Event'
+        "404":
+          description: Event not found
+        "500":
+          description: Something went wrong
+      summary: Get an event by ID.
+      tags:
+      - events
+  /events/agenda/{agenda_id}:
+    get:
+      description: Get events by agenda ID.
+      parameters:
+      - description: Agenda ID
+        in: path
+        name: agenda_id
+        required: true
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.Event'
+            type: array
+        "422":
+          description: Cannot parse id
+        "500":
+          description: Something went wrong
+      summary: Get events by agenda ID.
+      tags:
+      - events
+schemes:
+- http
+swagger: "2.0"
